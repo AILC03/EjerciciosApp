@@ -1,4 +1,23 @@
+<div align="center">
+
 # EjerciciosApp
+
+**Catálogo móvil bilingüe de ejercicios y grupos musculares.**
+
+<img src="https://img.shields.io/badge/V1.2-2563EB?style=flat-square" alt="V1.2">
+<img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter">
+<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white" alt="Dart">
+<img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
+<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+<img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
+
+[Funcionalidades](#funcionalidades-de-la-v12) · [Arquitectura](#arquitectura-general) · [Instalación](#instalación) · [API](#api-principal)
+
+</div>
+
+---
+
+## Acerca del proyecto
 
 Aplicación móvil universitaria para consultar un catálogo de ejercicios agrupados por músculo principal. El usuario elige la zona que desea entrenar, consulta sus ejercicios y abre una ficha con información detallada, GIF e instrucciones.
 
@@ -22,18 +41,13 @@ La primera versión es un catálogo de solo lectura. La generación inteligente 
 
 ## Arquitectura general
 
-```text
-Aplicación Flutter
-       │ HTTP/JSON
-       ▼
-API REST FastAPI
-       │
-       ├── Routes: recibe y valida peticiones
-       ├── Services: filtros, búsqueda y paginación
-       └── Repository: carga el catálogo
-                    │
-                    ▼
-              PostgreSQL
+```mermaid
+flowchart TD
+  A[Aplicación Flutter] -->|HTTP / JSON| B[FastAPI]
+  B --> C[Routes: validación]
+  C --> D[Services: búsqueda y filtros]
+  D --> E[Repository: catálogo]
+  E --> F[(PostgreSQL)]
 ```
 
 El repositorio es un monorepositorio con dos aplicaciones:
